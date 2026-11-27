@@ -1,20 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rojo</title>
+    <title>67</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="Rojo">
-        <h1>6</h1>
+    <div id="intro">
+        <button id="start" type="button">Comenzar</button>
     </div>
-    <div id="amarillo">
-        <h1>7</h1>
-    </div>
-    <audio autoplay loop>
+    <main id="scene" hidden>
+        <div id="Rojo">
+            <h1>6</h1>
+        </div>
+        <div id="amarillo">
+            <h1>7</h1>
+        </div>
+        <p id="audio-error" role="status" hidden>No se pudo iniciar el audio.</p>
+    </main>
+    <audio id="bg-audio" loop preload="none">
         <source src="6demi7.mpeg" type="audio/mpeg">
     </audio>
+    <script>
+        const audio = document.getElementById('bg-audio');
+        const intro = document.getElementById('intro');
+        const scene = document.getElementById('scene');
+        const audioError = document.getElementById('audio-error');
+
+        document.getElementById('start').addEventListener('click', () => {
+            intro.hidden = true;
+            scene.hidden = false;
+            audio.play().catch((error) => {
+                console.error('No se pudo iniciar el audio:', error);
+                audioError.hidden = false;
+            });
+        });
+    </script>
 </body>
 </html>
